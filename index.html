@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine Ayomi</title>
+  <style>
+    :root{
+      --pink:#ff5c8a;
+      --deep:#c9184a;
+      --soft:#fff0f5;
+      --ink:#3a0f1a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,92,138,.25), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(201,24,74,.25), transparent 45%),
+        linear-gradient(180deg, #ffe3ec, #fff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      overflow:hidden;
+    }
+    /* floating hearts */
+    .heart{
+      position:absolute;
+      width:18px;
+      height:18px;
+      background:var(--pink);
+      transform:rotate(45deg);
+      animation: float 12s linear infinite;
+      opacity:.5;
+    }
+    .heart::before,.heart::after{
+      content:'';
+      position:absolute;
+      width:18px;
+      height:18px;
+      background:var(--pink);
+      border-radius:50%;
+    }
+    .heart::before{top:-9px;left:0}
+    .heart::after{left:-9px;top:0}
+    @keyframes float{
+      from{transform:translateY(100vh) rotate(45deg)}
+      to{transform:translateY(-120vh) rotate(45deg)}
+    }.card{
+  width:min(900px, 100%);
+  background:rgba(255,255,255,.85);
+  backdrop-filter: blur(6px);
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.12);
+  overflow:hidden;
+  animation: fadeIn 1.5s ease;
+  position:relative;
+  z-index:2;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+.hero{
+  padding:56px 24px;
+  text-align:center;
+  background:linear-gradient(135deg, rgba(255,92,138,.15), rgba(201,24,74,.15));
+  animation: pulse 6s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+.hero h1{
+  margin:0 0 16px;
+  font-size:clamp(28px, 5vw, 44px);
+  color:var(--deep);
+  animation: floatText 4s ease-in-out infinite;
+}
+@keyframes floatText{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.btn{
+  border:none;
+  background:linear-gradient(135deg, var(--pink), var(--deep));
+  color:white;
+  padding:14px 26px;
+  border-radius:999px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(201,24,74,.35);
+  animation: glow 2s infinite alternate;
+}
+@keyframes glow{from{box-shadow:0 0 10px rgba(255,92,138,.4)}to{box-shadow:0 0 25px rgba(201,24,74,.7)}}
+
+.pages{display:none; padding:28px}
+.page{
+  min-height:50vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px;
+}
+.page p{
+  font-size:clamp(18px, 3.2vw, 24px);
+  line-height:1.7;
+  max-width:720px;
+  margin:0 auto;
+}
+.nav{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  padding:0 0 24px;
+}
+.nav button{
+  background:#fff;
+  border:2px solid var(--pink);
+  color:var(--deep);
+  padding:10px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:600;
+}
+.footer{text-align:center;padding:16px;color:#7a1f35;font-weight:600}
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <section class="hero" id="cover">
+      <h1>Happy Valentine, Ayomi ❤️</h1>
+      <p>My happiness, click the button to open your message.</p>
+      <button class="btn" onclick="openPages()">Click here to open the page</button>
+    </section><section class="pages" id="pages">
+  <div class="page" id="pageText"></div>
+  <div class="nav">
+    <button onclick="prev()">Previous</button>
+    <button onclick="next()">Next</button>
+  </div>
+  <div class="footer">— Valentine Ayomi —</div>
+</section>
+
+  </div>  <!-- Background Music -->  <audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>  <script>
+    const paragraphs = [
+      "Ayomi, my happiness, my calm place—thank you for being the light that brightens my ordinary days. You are my sunshine, my gentle smile, and the sweetest thought that stays with me even when the day gets long.",
+      "You are my queen, my heart’s safe home, my beautiful gift. Your kindness, your strength, and the way you care inspire me more than you know, and I appreciate you with everything in me.",
+      "Sweetheart, my angel, my best person—being with you makes life softer and warmer. I admire your heart, your patience, and the love you share so freely.",
+      "My love, my joy, my treasure—every moment with you reminds me how lucky I am. You make me better just by being you, and I’m grateful for you today and always.",
+      "Ayomi, my happiness, thank you for choosing me and standing by me. Your presence means more to me than words can fully explain.",
+      "If there are times I’ve acted in ways you didn’t like, or moments I didn’t show up as I should, I want you to know I’m listening and learning.",
+      "I’m committed to changing for the better—being more patient, more understanding, and more loving—because you deserve my best, not my excuses.",
+      "Please keep choosing me, loving me, and believing in me—like a good reload that makes everything work better. Your happiness matters to me, and I want to protect it.",
+      "I’m ready to be serious with you, focused on us, and intentional about our future—putting you first and building something meaningful together.",
+      "In conclusion, Ayomi—my happiness—I love you deeply. Always remember you are cherished, respected, and loved, today and beyond. Happy Valentine’s Day, my sweet love."
+    ];
+
+    let index = 0;
+
+    function openPages(){
+      document.getElementById('cover').style.display='none';
+      document.getElementById('pages').style.display='block';
+      document.getElementById('bgm').volume = 0.35;
+      document.getElementById('bgm').play();
+      render();
+    }
+
+    function typeEffect(text, el){
+      el.innerHTML='';
+      let i=0;
+      const timer=setInterval(()=>{
+        el.innerHTML+=text.charAt(i);
+        i++;
+        if(i>=text.length) clearInterval(timer);
+      },40);
+    }
+
+    function speakText(text){
+      if('speechSynthesis' in window){
+        window.speechSynthesis.cancel();
+        const utter=new SpeechSynthesisUtterance(text);
+        utter.rate=0.9;
+        utter.pitch=1.1;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function render(){
+      const p=document.createElement('p');
+      document.getElementById('pageText').innerHTML='';
+      document.getElementById('pageText').appendChild(p);
+      typeEffect(paragraphs[index], p);
+      speakText(paragraphs[index]);
+    }
+
+    function next(){ if(index<paragraphs.length-1){index++;render();} }
+    function prev(){ if(index>0){index--;render();} }
+
+    // floating hearts
+    for(let i=0;i<25;i++){
+      const h=document.createElement('div');
+      h.className='heart';
+      h.style.left=Math.random()*100+'vw';
+      h.style.animationDuration=8+Math.random()*8+'s';
+      document.body.appendChild(h);
+    }
+  </script></body>
+</html>
